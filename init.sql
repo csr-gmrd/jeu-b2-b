@@ -80,20 +80,21 @@ CREATE TABLE IF NOT EXISTS `scores` (
 CREATE TABLE IF NOT EXISTS `saves` (
 	`id` INTEGER PRIMARY KEY AUTOINCREMENT,
 	`player_name` VARCHAR(50) NOT NULL,
-	`score` INTEGER NOT NULL
+	`score` INTEGER NOT NULL,
+	`vague_actuelle` INTEGER NOT NULL DEFAULT 1
 );
 
 
 CREATE TABLE IF NOT EXISTS `save_characters` (
 	`id` INTEGER PRIMARY KEY AUTOINCREMENT,
-	`save_id` INTEGER NOT NULL REFERENCES `saves`(`id`),
+	`save_id` INTEGER NOT NULL REFERENCES `saves`(`id`) ON DELETE CASCADE,
 	`character_id` INTEGER NOT NULL REFERENCES `characters`(`id`),
 	`hp` INTEGER NOT NULL
 );
 
 
 CREATE TABLE IF NOT EXISTS `save_character_equipment` (
-	`save_character_id` INTEGER NOT NULL REFERENCES `save_characters`(`id`),
+	`save_character_id` INTEGER NOT NULL REFERENCES `save_characters`(`id`) ON DELETE CASCADE,
 	`item_id` INTEGER NOT NULL REFERENCES `items`(`id`),
 	PRIMARY KEY(`save_character_id`, `item_id`)
 );
@@ -101,14 +102,14 @@ CREATE TABLE IF NOT EXISTS `save_character_equipment` (
 
 CREATE TABLE IF NOT EXISTS `save_monsters` (
 	`id` INTEGER PRIMARY KEY AUTOINCREMENT,
-	`save_id` INTEGER NOT NULL REFERENCES `saves`(`id`),
+	`save_id` INTEGER NOT NULL REFERENCES `saves`(`id`) ON DELETE CASCADE,
 	`monster_id` INTEGER NOT NULL REFERENCES `monsters`(`id`),
 	`hp` INTEGER NOT NULL
 );
 
 
 CREATE TABLE IF NOT EXISTS `save_inventory` (
-	`save_id` INTEGER NOT NULL REFERENCES `saves`(`id`),
+	`save_id` INTEGER NOT NULL REFERENCES `saves`(`id`) ON DELETE CASCADE,
 	`item_id` INTEGER NOT NULL REFERENCES `items`(`id`),
 	`quantity` INTEGER NOT NULL DEFAULT 1,
 	PRIMARY KEY(`save_id`, `item_id`)
@@ -117,11 +118,11 @@ CREATE TABLE IF NOT EXISTS `save_inventory` (
 
 -- Populate rarities
 INSERT INTO `rarities` (`name`, `drop_rate`) VALUES
-	('Common', 60.00),
-	('Uncommon', 25.00),
-	('Rare', 10.00),
-	('Epic', 4.00),
-	('Legendary', 1.00);
+	('Common', 0.60),
+	('Uncommon', 0.25),
+	('Rare', 0.10),
+	('Epic', 0.04),
+	('Legendary', 0.01);
 
 -- Populate items
 INSERT INTO `items` (`name`, `item_type`, `rarity_id`, `consumable`) VALUES
