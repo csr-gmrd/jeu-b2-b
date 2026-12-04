@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Any, Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from db_init import Enemy, Equipable, Consumable
+    from game_classes import Enemy, Equipable, Consumable
 
 
 @dataclass
@@ -83,7 +83,7 @@ class MonsterDB:
 
     def to_enemy(self, db, difficulty: "Difficulty") -> "Enemy":
         """Construit un ennemi de jeu avec les multiplicateurs du lap appliqués."""
-        from db_init import Enemy
+        from game_classes import Enemy
 
         hp = int(self.hp * difficulty.health_multiplier)
         return Enemy(
@@ -257,8 +257,8 @@ class Item:
             raise ValueError(f"Item inconnu : {name}")
         return cls.from_dict(item_data)
 
-    def to_game_item(self, db, item_multiplier: float = 1.0) -> "Equipable | Consumable": # type: ignore
-        from db_init import Consumable, Equipable
+    def to_game_item(self, db, item_multiplier: float = 1.0) -> "Equipable | Consumable":
+        from game_classes import Consumable, Equipable
 
         item_class = Consumable if self.consumable else Equipable
         drop_rate = min(1.0, Item.get_drop_rate(
@@ -304,7 +304,7 @@ class VagueDB:
         return wave
 
     @classmethod
-    def get_enemies(cls, db, vague_bornee: int, lap: int) -> List["MonsterDB"]:
+    def get_enemies(cls, db, vague_bornee: int, lap: int) -> List["Enemy"]:
         wave = cls.get_wave(db, vague_bornee)
         difficulty = Difficulty.get_difficulty(db, lap)
         possible_monsters = [MonsterDB.from_dict(db, mon)

@@ -3,8 +3,8 @@ import os
 from pymongo import MongoClient
 
 from affichage import Affichage
-from db_init import Game, Player, Vague
-from vu import OPTIONS_ECRAN_TITRE, VueEcranTitre
+from game_classes import Game, Player, Vague
+from vues import OPTIONS_ECRAN_TITRE, VueEcranTitre
 
 
 def main():

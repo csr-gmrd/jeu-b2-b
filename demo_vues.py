@@ -3,9 +3,9 @@
 Les données sont écrites en dur, MongoDB n'est pas nécessaire.
 """
 from affichage import Affichage
-from db_init import Character, Consumable, Enemy, Equipable
+from game_classes import Character, Consumable, Enemy, Equipable
 from model import CharacterSaveDB, MonsterSaveDB, SaveDB, ScoreDB
-from vu import (
+from vues import (
 	VueChargerSauvegarde,
 	VueChoixCible,
 	VueEcranTitre,
